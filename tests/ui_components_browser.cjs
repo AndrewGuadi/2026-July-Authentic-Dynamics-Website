@@ -17,10 +17,36 @@ if (!base || !/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw new Error('Use the
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      for (const route of ['/', '/about-community', '/websites', '/growth-technology', '/tools/']) {
+      for (const route of ['/', '/about-community', '/websites', '/growth-technology', '/tools/', '/blog', '/blog/central-pa-government-contracting']) {
         assert.equal((await page.goto(base + route)).status(), 200);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route}: overflow at ${width}`);
       }
+      await page.goto(base + '/blog');
+      assert.match(await page.locator('.blog-hero h1').innerText(), /Practical guidance for\\s+local businesses/);
+      const guideLink = page.getByRole('link', {name: 'Read How Central PA Small Businesses Can Start Selling to Government'});
+      assert.equal(await guideLink.count(), 1);
+      await guideLink.click();
+      assert.equal(new URL(page.url()).pathname, '/blog/central-pa-government-contracting');
+      assert.equal(await page.getByRole('heading', {
+        level: 1, name: 'How Central PA Small Businesses Can Start Selling to Government',
+      }).count(), 1);
+      assert.equal(await page.locator('.guide-paths details').count(), 4);
+      const firstPath = page.locator('.guide-paths details').first();
+      await firstPath.locator('summary').click();
+      assert.equal(await firstPath.evaluate(el => el.open), true);
+      assert.equal(
+        await page.locator('a[href="https://www.pasupplierportal.state.pa.us/"]').count(), 1,
+      );
+      const guideChecks = page.locator('.guide-checklist input[type="checkbox"]');
+      assert.equal(await guideChecks.count(), 6);
+      await guideChecks.first().check();
+      assert.equal(await guideChecks.first().isChecked(), true);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
+      await page.getByRole('link', {name: 'Back to all guides'}).click();
+      assert.equal(new URL(page.url()).pathname, '/blog');
       await page.goto(base + '/');
       const primary = page.getByRole('link', {name: 'Let’s build something', exact: true});
       const secondary = page.getByRole('link', {name: 'See our work', exact: true});
@@ -107,6 +133,18 @@ if (!base || !/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw new Error('Use the
     assert.equal(await fallback.locator('#showcase-highlight').isVisible(), false);
     assert.equal(await fallback.locator('#contact-form').getAttribute('method'), 'post');
     assert.equal(await fallback.getByRole('link', {name: 'Let’s build something', exact: true}).getAttribute('href'), '#contact');
+    assert(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await fallback.goto(base + '/blog/central-pa-government-contracting');
+    assert.equal(await fallback.getByRole('heading', {
+      level: 1, name: 'How Central PA Small Businesses Can Start Selling to Government',
+    }).count(), 1);
+    const fallbackPath = fallback.locator('.guide-paths details').first();
+    await fallbackPath.locator('summary').click();
+    assert.equal(await fallbackPath.evaluate(el => el.open), true);
+    const fallbackChecks = fallback.locator('.guide-checklist input[type="checkbox"]');
+    assert.equal(await fallbackChecks.count(), 6);
+    await fallbackChecks.first().check();
+    assert.equal(await fallbackChecks.first().isChecked(), true);
     assert(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await noJS.close();
     console.log('Reduced-motion and JavaScript-disabled fallbacks passed');
