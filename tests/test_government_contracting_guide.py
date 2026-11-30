@@ -11,6 +11,7 @@ def test_guide_routes_central_pa_businesses_to_their_regional_apex():
     body = post["body_html"]
 
     assert "https://seda-cog.org/departments/apex/" in body
+    assert "https://www.sba.gov/about-sba/sba-locations/headquarters/office-of-government-contracting/" in body
     assert "sedapta@seda-cog.org" in body
     for county in ("Cumberland", "Dauphin", "Lancaster", "Lebanon", "Perry", "York"):
         assert county in body
