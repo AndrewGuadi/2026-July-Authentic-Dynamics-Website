@@ -12,9 +12,6 @@ on:
       - 'authentic_dynamics/static/js/ai-lab.js'
       - 'tests/test_ai_lab.py'
       - 'tests/test_blog*.py'
-      - 'authentic_dynamics/static/css/blog.css'
-      - 'scripts/test_ui_components.py'
-      - 'tests/ui_components_browser.cjs'
       - 'authentic_dynamics/static/js/site.js'
       - 'authentic_dynamics/static/css/pages.css'
       - 'authentic_dynamics/static/css/blog.css'
@@ -32,6 +29,9 @@ on:
       - 'authentic_dynamics/static/js/ai-lab.js'
       - 'tests/test_ai_lab.py'
       - 'tests/test_blog*.py'
+      - 'authentic_dynamics/static/css/blog.css'
+      - 'scripts/test_ui_components.py'
+      - 'tests/ui_components_browser.cjs'
 permissions:
   contents: read
 jobs:
