@@ -22,7 +22,7 @@ if (!base || !/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw new Error('Use the
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route}: overflow at ${width}`);
       }
       await page.goto(base + '/blog');
-      assert.match(await page.locator('.blog-hero h1').innerText(), /Practical guidance for\\s+local businesses/);
+      assert.match(await page.locator('.blog-hero h1').innerText(), /Practical guidance for\s+local businesses/);
       const guideLink = page.getByRole('link', {name: 'Read How Central PA Small Businesses Can Start Selling to Government'});
       assert.equal(await guideLink.count(), 1);
       await guideLink.click();
