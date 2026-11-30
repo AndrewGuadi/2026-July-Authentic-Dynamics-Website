@@ -39,6 +39,6 @@ def test_guide_has_native_interactions_and_discloses_no_saved_checklist():
     assert body.count('type="checkbox"') == 6
     assert "not saved or sent to Authentic Dynamics" in body
     assert "Print the page or bookmark this guide" in body
-    assert "Reviewed November 29, 2026" in body
+    assert "checked November 29, 2026" in body
     assert "administrative-fee step" in body
-    assert "check the current fee schedule" in body
+    assert "Check the current fee schedule" in body
