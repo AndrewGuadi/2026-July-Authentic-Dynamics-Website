@@ -12,8 +12,14 @@ on:
       - 'authentic_dynamics/static/js/ai-lab.js'
       - 'tests/test_ai_lab.py'
       - 'tests/test_blog*.py'
+      - 'authentic_dynamics/static/css/blog.css'
+      - 'scripts/test_ui_components.py'
+      - 'tests/ui_components_browser.cjs'
       - 'authentic_dynamics/static/js/site.js'
       - 'authentic_dynamics/static/css/pages.css'
+      - 'authentic_dynamics/static/css/blog.css'
+      - 'scripts/test_ui_components.py'
+      - 'tests/ui_components_browser.cjs'
       - 'authentic_dynamics/templates/base.html'
       - 'tests/mobile_navigation_webkit.cjs'
       - '.github/workflows/ai-lab-smoke.yml'
@@ -44,6 +50,17 @@ jobs:
         run: node --check authentic_dynamics/static/js/ai-lab.js
       - name: Run blog and interactive lab route tests
         run: python -m pytest -q tests/test_ai_lab.py tests/test_blog.py tests/test_blog_content.py tests/test_sitemap.py tests/test_mobile_navigation.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium browser test runtime
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix /tmp/ui-browser playwright@1.62.1
+          /tmp/ui-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise public UI at mobile and desktop widths
+        run: python scripts/test_ui_components.py
+        env:
+          NODE_PATH: /tmp/ui-browser/node_modules
 
   mobile-webkit:
     name: iPhone Safari navigation
