@@ -1,4 +1,6 @@
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from xml.etree import ElementTree
 
 from flask import (
@@ -190,6 +192,17 @@ def about_community():
     return render_template(
         "main/about_community.html", active_page="about", contact_source="about",
         form_values=_contact_prefill(),
+    )
+
+
+@bp.get("/pa-annual-report-planner")
+def pa_annual_report_planner():
+    """Render a browser-only helper for Pennsylvania annual report deadlines."""
+    current_year = datetime.now(ZoneInfo("America/New_York")).year
+    report_years = range(max(2025, current_year - 1), current_year + 4)
+    return render_template(
+        "main/pa_annual_report_planner.html", active_page="about",
+        current_year=current_year, report_years=report_years,
     )
 
 
