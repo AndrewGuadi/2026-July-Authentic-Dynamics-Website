@@ -71,6 +71,10 @@ if (root) {
 
   function persist() {
     if (!remember.checked || !storageAvailable) return;
+    if (!entityType.value) {
+      saveStatus.textContent = 'Choose an entity type before saving this plan.';
+      return;
+    }
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(snapshot()));
       saveStatus.textContent = 'Saved on this device. Entity type, years, entity options and checklist states are stored.';
@@ -208,7 +212,7 @@ if (root) {
     }
     const entityValues = new Set([...entityType.options].map(option => option.value));
     const yearValues = new Set([...reportYear.options].map(option => option.value));
-    if (!saved || !entityValues.has(saved.entityType) || !yearValues.has(String(saved.reportYear))) {
+    if (!saved || !saved.entityType || !entityValues.has(saved.entityType) || !yearValues.has(String(saved.reportYear))) {
       window.localStorage.removeItem(storageKey);
       return;
     }

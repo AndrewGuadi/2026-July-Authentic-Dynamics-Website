@@ -21,6 +21,12 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#report-year').inputValue(), String(currentYear));
     assert.equal(await page.evaluate(() => localStorage.length), 0);
     assert.equal(await page.locator('footer a[href="/pa-annual-report-planner"]').count(), 1);
+    await page.locator('#remember-plan').check();
+    assert.equal(await page.evaluate(() => localStorage.length), 0);
+    await page.locator('#entity-type').selectOption('llc');
+    assert.equal(await page.evaluate(() => localStorage.length), 1);
+    await page.locator('#clear-plan').click();
+    assert.equal(await page.evaluate(() => localStorage.length), 0);
 
     await page.locator('#entity-type').selectOption('llc');
     await page.locator('#report-year').selectOption(String(futureYear));
