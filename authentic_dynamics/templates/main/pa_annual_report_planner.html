@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Pennsylvania Annual Report Planner | Authentic Dynamics{% endblock %}
+{% block description %}Check the Pennsylvania annual report deadline for your business type, prepare the information the state asks for, and download a calendar reminder. Free, private and browser-based.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pa-annual-report-planner.css') }}">{% endblock %}
+{% block content %}
+<a class="skip" href="#main">Skip to content</a>
+{% include 'partials/header.html' %}
+<main id="main">
+  <section class="page-hero dark pa-report-hero" id="top"><div class="wrap">
+    <p class="eyebrow">CENTRAL PA BUSINESS RESOURCE / PENNSYLVANIA FILINGS</p>
+    <h1>Know the date.<br><em>Keep your business<br>in good standing.</em></h1>
+    <p class="intro">Pennsylvania’s annual report has a different deadline for corporations, LLCs and other filing associations. Choose your entity type, check the right year and put the date on your calendar.</p>
+    <div class="actions"><a class="button" href="#planner">Check my deadline <span aria-hidden="true">↓</span></a><a class="textlink light" href="https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html" target="_blank" rel="noopener noreferrer">Read the Department of State guidance <span aria-hidden="true">↗</span></a></div>
+  </div></section>
+  <section class="section white pa-report-section" id="planner"><div class="wrap pa-report-layout">
+    <div class="pa-report-planner" data-pa-report-planner data-current-year="{{ current_year }}">
+      <p class="eyebrow">FREE / PRIVATE / NO ACCOUNT</p>
+      <h2>Find your filing date.</h2>
+      <p class="pa-report-intro">The deadline calculation runs in your browser. This page never submits a filing to the state and does not ask for a business name, address or financial details.</p>
+      <form id="pa-report-form">
+        <div class="pa-report-fields">
+          <label for="entity-type">What kind of entity is registered in Pennsylvania?
+            <select id="entity-type" name="entity_type" required>
+              <option value="">Choose an entity type</option>
+              <option value="business-corporation">Business corporation</option>
+              <option value="nonprofit-corporation">Nonprofit corporation</option>
+              <option value="llc">Limited liability company (LLC)</option>
+              <option value="limited-partnership">Limited partnership (LP)</option>
+              <option value="llp-lllp">Limited liability partnership (LLP) / limited liability limited partnership (LLLP)</option>
+              <option value="other-association">Other filing association (professional association, business trust or electing partnership)</option>
+              <option value="exempt">Sole proprietorship or general partnership (not an LLP)</option>
+              <option value="unsure">I am not sure / another entity type</option>
+            </select>
+          </label>
+          <label for="report-year">Which report year are you checking?
+            <select id="report-year" name="report_year" required>
+              {% for year in report_years %}
+              <option value="{{ year }}" {% if year == current_year %}selected{% endif %}>{{ year }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label for="formation-year">Year first formed in Pennsylvania or first registered here as a foreign entity <span>(optional)</span>
+            <input id="formation-year" name="formation_year" type="number" min="1800" max="{{ current_year }}" step="1" inputmode="numeric" placeholder="e.g. 2021">
+          </label>
+        </div>
+        <fieldset class="pa-report-options" id="not-for-profit-wrap" hidden>
+          <legend>Entity purpose</legend>
+          <label><input id="not-for-profit" type="checkbox"> This LLC or LP has a not-for-profit purpose</label>
+        </fieldset>
+        <fieldset class="pa-report-options" id="pllc-wrap" hidden>
+          <legend>Professional company</legend>
+          <label><input id="restricted-professional" type="checkbox"> This LLC is a restricted professional company (PLLC/RPC)</label>
+        </fieldset>
+        <div class="pa-report-actions">
+          <button class="button black" type="submit">Check my deadline <span aria-hidden="true">↗</span></button>
+          <button class="pa-report-secondary" id="clear-plan" type="button">Clear</button>
+        </div>
+      </form>
+      <p class="pa-report-status" id="planner-status" role="status" aria-live="polite">Choose your entity type and report year to begin.</p>
+      <section class="pa-report-result" id="planner-result" hidden aria-labelledby="planner-result-title">
+        <div class="pa-report-result-head"><span class="card-index">YOUR FILING PLAN</span><span id="plan-state" class="pa-report-state"></span></div>
+        <h3 id="planner-result-title" tabindex="-1">Your annual report</h3>
+        <dl class="pa-report-metrics">
+          <div><dt>Annual report deadline</dt><dd id="plan-deadline">—</dd></div>
+          <div><dt>State filing fee</dt><dd id="plan-fee">—</dd></div>
+          <div><dt>First report year</dt><dd id="plan-first-year">—</dd></div>
+          <div><dt>Report year checked</dt><dd id="plan-year">—</dd></div>
+        </dl>
+        <p id="plan-summary" class="pa-report-summary"></p>
+        <div id="plan-alerts" class="pa-report-alerts" hidden></div>
+        <div class="pa-report-actions pa-report-downloads" id="plan-download-actions" hidden>
+          <button class="button black" id="download-calendar" type="button">Download calendar reminder (.ics)</button>
+          <button class="pa-report-secondary" id="download-checklist" type="button">Download prep checklist (.txt)</button>
+          <a class="pa-report-official-link" href="https://file.dos.pa.gov/" target="_blank" rel="noopener noreferrer">Open official filing portal ↗</a>
+        </div>
+        <div class="pa-report-checklist" id="filing-checklist" hidden>
+          <div class="pa-report-checklist-head"><div><h4>Gather the information</h4><p>Check off what you have ready. The state asks for current details as of the filing date.</p></div><strong id="checklist-progress">0 of 7 ready</strong></div>
+          <div class="pa-report-check-items">
+            <label><input type="checkbox" data-check-item="business-name"> Business name</label>
+            <label><input type="checkbox" data-check-item="jurisdiction"> Jurisdiction where the entity was formed</label>
+            <label><input type="checkbox" data-check-item="registered-office"> Registered office address</label>
+            <label><input type="checkbox" data-check-item="principal-office"> Principal office address</label>
+            <label><input type="checkbox" data-check-item="governor"> At least one governor (director, member, manager or partner, as applicable)</label>
+            <label><input type="checkbox" data-check-item="officers"> Principal officers and titles, if any</label>
+            <label><input type="checkbox" data-check-item="entity-number"> Pennsylvania Department of State entity number</label>
+          </div>
+          <p class="pa-report-no-financials">No financial information is required on the Pennsylvania annual report.</p>
+        </div>
+      </section>
+      <label class="pa-report-save"><input id="remember-plan" type="checkbox"> Remember this plan on this device</label>
+      <p class="pa-report-save-note" id="save-status" role="status" aria-live="polite">Optional: saves your entity type, report year, formation year, entity options and checklist selections on this device. No business name, address or financial details are collected. Clear it any time.</p>
+      <noscript><p class="pa-report-noscript">The deadline checker needs JavaScript. You can still read the <a href="https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html" target="_blank" rel="noopener noreferrer">official Pennsylvania annual report guidance</a> and use the <a href="https://file.dos.pa.gov/" target="_blank" rel="noopener noreferrer">state filing portal</a>.</p></noscript>
+    </div>
+    <aside class="pa-report-side">
+      <p class="eyebrow">THE PENNSYLVANIA SCHEDULE</p>
+      <h2>Three deadlines.<br>One annual task.</h2>
+      <div class="pa-report-deadline"><span>JUNE 30</span><strong>Corporations</strong><p>Business and nonprofit corporations, domestic and foreign.</p></div>
+      <div class="pa-report-deadline"><span>SEPTEMBER 30</span><strong>Limited liability companies</strong><p>Domestic and foreign LLCs, including professional LLCs.</p></div>
+      <div class="pa-report-deadline"><span>DECEMBER 31</span><strong>Other filing associations</strong><p>Limited partnerships, LLPs, LLLPs, business trusts, professional associations and electing partnerships.</p></div>
+      <div class="pa-report-important"><strong>Important for 2027.</strong> The Department of State says failures to file reports due in 2027 can lead to administrative dissolution, cancellation or termination six months after the applicable deadline, with loss of name protection.</div>
+      <h3>Keep the filing simple.</h3>
+      <p>The Department encourages online filing. The form can prefill information already on record, and no PIN is required to submit an annual report. Check that the registered office address is current so official notices can reach you. The requirement applies to active associations in state records; check the business search if an entity was dissolved or terminated.</p>
+      <p>LLPs, LLLPs and restricted professional companies (PLLC/RPCs) also have a separate Certificate of Annual Registration due April 15. That is not the annual report and is not calculated here.</p>
+      <div class="pa-report-sources">
+        <p class="eyebrow">OFFICIAL SOURCES</p>
+        <a href="https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html" target="_blank" rel="noopener noreferrer">PA Department of State: Annual Reports ↗</a>
+        <a href="https://file.dos.pa.gov/search/business" target="_blank" rel="noopener noreferrer">Search a Pennsylvania business record ↗</a>
+        <a href="https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/certificates-of-annual-registration" target="_blank" rel="noopener noreferrer">Certificate of Annual Registration ↗</a>
+        <a href="https://www.pa.gov/agencies/dos/alerts-and-notices/business-and-charities-scams" target="_blank" rel="noopener noreferrer">Department of State scam alerts ↗</a>
+      </div>
+      <p class="pa-report-reviewed">Official guidance checked November 30, 2026. Confirm the current requirements and fee in the state portal before filing.</p>
+      <p class="pa-report-disclaimer">This free planner is informational, not legal or tax advice. It does not access Department of State records, verify an entity’s status or cover other licenses, taxes or registrations.</p>
+      <p class="pa-report-service-link">Want to make the rest of your business workflow easier? <a href="{{ url_for('main.growth_technology') }}">Explore Growth &amp; Technology services ↗</a></p>
+    </aside>
+  </div></section>
+</main>
+{% include 'partials/footer.html' %}
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/pa-annual-report-planner.mjs') }}"></script>{% endblock %}

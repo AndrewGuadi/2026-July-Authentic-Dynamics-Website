@@ -26,11 +26,25 @@ jobs:
           node-version: '22'
       - run: python -m pip install -e '.[dev]'
       - run: pytest -q
+      - run: node tests/pa_annual_report_planner_core.mjs
       - run: npm ci --prefix tools/coding-editor
       - run: npm run build --prefix tools/coding-editor
       - run: git diff --exit-code -- authentic_dynamics/static/js/coding/editor.bundle.js
       - run: npm install --no-save --prefix /tmp/coding-browser playwright@1.62.1
       - run: /tmp/coding-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start the local Flask app for the PA filing planner browser checks
+        run: |
+          flask --app wsgi run --no-reload --host 127.0.0.1 --port 5055 >/tmp/ad-pa-planner-flask.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5055/pa-annual-report-planner >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/ad-pa-planner-flask.log
+          exit 1
+      - name: Verify PA annual report planner interactions and responsive layout
+        run: node tests/pa_annual_report_planner_browser.cjs
+        env:
+          NODE_PATH: /tmp/coding-browser/node_modules
       - run: python scripts/test_coding_browser.py
         env:
           NODE_PATH: /tmp/coding-browser/node_modules
