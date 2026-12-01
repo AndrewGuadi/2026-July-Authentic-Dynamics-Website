@@ -84,6 +84,11 @@ assert.equal(notDue.status, 'not-due-yet');
 assert.equal(notDue.firstReportYear, 2027);
 assert.equal(notDue.carRequired, true);
 
+const formedAfterReportYear = calculateAnnualReportPlan({
+  ...common, entityType: 'llp-lllp', reportYear: 2026, formationYear: 2027
+});
+assert.equal(formedAfterReportYear.carRequired, false);
+
 const overdue = calculateAnnualReportPlan({
   today: '2026-11-30', entityType: 'llc', reportYear: 2026
 });

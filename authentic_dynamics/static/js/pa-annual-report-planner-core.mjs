@@ -55,7 +55,8 @@ export function calculateAnnualReportPlan({
   const formation = formationYear === null || formationYear === undefined || formationYear === ''
     ? null : Number(formationYear);
   const firstYear = formation === null ? null : firstReportYear(formation);
-  const carRequired = Boolean(rule.car || (entityType === 'llc' && restrictedProfessional));
+  const carRequired = Boolean(rule.car || (entityType === 'llc' && restrictedProfessional)) &&
+    (formation === null || formation <= year);
 
   if (rule.exempt) {
     return { status: 'not-required', entityType, entityLabel: rule.label, reportYear: year,

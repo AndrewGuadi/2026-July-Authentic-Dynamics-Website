@@ -155,10 +155,10 @@ if (root) {
       addAlert('The Department’s business search can show whether the entity is active and whether the report is recorded. This planner cannot verify filing status or calculate penalties.', 'Check the business record', 'https://file.dos.pa.gov/search/business');
     }
     if (plan.enforcementApplies) {
-      addAlert('For reports due in 2027 and later, the Department says a missed report can lead to administrative dissolution, cancellation or termination six months after the deadline, with loss of name protection.', 'Read the official annual report guidance', DOS_ANNUAL_REPORT_URL);
+      addAlert('Starting with annual reports due in 2027, the Department says a missed report can lead to administrative dissolution, cancellation or termination six months after the deadline, with loss of name protection.', 'Read the official annual report guidance', DOS_ANNUAL_REPORT_URL);
     }
     if (plan.carRequired) {
-      addAlert('Separate filing: LLPs, LLLPs and restricted professional companies (PLLC/RPCs) also have a Certificate of Annual Registration due April 15. This planner does not calculate that filing or its fee.', 'Read the Certificate of Annual Registration rules', DOS_CAR_URL);
+      addAlert('Separate filing: LLPs, LLLPs and restricted professional companies (PLLC/RPCs) in existence on December 31 also have a Certificate of Annual Registration due April 15. This planner does not calculate that filing or its fee.', 'Read the Certificate of Annual Registration rules', DOS_CAR_URL);
     }
     if (plan.feeCents === null && plan.dueDate) {
       addAlert('The Department’s published fee list does not specify a fee here. Confirm the current amount in Business Filing Services before submitting.');
