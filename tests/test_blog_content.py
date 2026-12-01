@@ -40,7 +40,8 @@ def url_for(endpoint, **values):
         "coding.index": "/coding-calendar/", "tools.catalog": "/tools/",
         "main.index": "/", "main.blog": "/blog", "main.websites": "/websites",
         "main.growth_technology": "/growth-technology", "main.work": "/work",
-        "main.about_community": "/about-community", "main.privacy_policy": "/privacy-policy",
+        "main.about_community": "/about-community", "main.pa_annual_report_planner": "/pa-annual-report-planner",
+        "main.privacy_policy": "/privacy-policy",
         "main.terms": "/terms", "main.try_builder": "/try-builder",
     }[endpoint]
 
