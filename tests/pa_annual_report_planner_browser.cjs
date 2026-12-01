@@ -142,7 +142,7 @@ const { chromium } = require('playwright');
     const noJs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     await noJs.goto(`${baseUrl}/pa-annual-report-planner`, { waitUntil: 'networkidle' });
     assert.equal(await noJs.locator('.pa-report-noscript').isVisible(), true);
-    assert.equal(await noJs.locator('a[href="https://file.dos.pa.gov/"]').count(), 1);
+    assert.equal(await noJs.locator('.pa-report-noscript a[href="https://file.dos.pa.gov/"]').isVisible(), true);
     await noJs.close();
 
     console.log('PA annual report planner browser checks passed: deadline paths, downloads, opt-in local save/restore, navigation, no-JS fallback and responsive layout.');

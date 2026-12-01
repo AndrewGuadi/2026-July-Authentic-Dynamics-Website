@@ -212,7 +212,9 @@ if (root) {
     }
     const entityValues = new Set([...entityType.options].map(option => option.value));
     const yearValues = new Set([...reportYear.options].map(option => option.value));
-    if (!saved || !saved.entityType || !entityValues.has(saved.entityType) || !yearValues.has(String(saved.reportYear))) {
+    const savedFormationYear = saved?.formationYear ? Number(saved.formationYear) : null;
+    if (!saved || !saved.entityType || !entityValues.has(saved.entityType) || !yearValues.has(String(saved.reportYear)) ||
+        (saved.formationYear && (!Number.isInteger(savedFormationYear) || savedFormationYear < 1800 || savedFormationYear > currentYear))) {
       window.localStorage.removeItem(storageKey);
       return;
     }
